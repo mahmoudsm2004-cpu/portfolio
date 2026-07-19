@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mahmoud Samir Abdelmajed - Automation Expert</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0a0a0f;
+      color: #e0e0e0;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    ::selection {
+      background: #6c5ce7;
+      color: #fff;
+    }
+
+    /* Gradient accent */
+    .accent {
+      background: linear-gradient(135deg, #6c5ce7, #a855f7, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .accent-border {
+      background: linear-gradient(135deg, #6c5ce7, #a855f7);
+      height: 4px;
+      width: 60px;
+      border-radius: 2px;
+      margin: 0 auto 1.5rem;
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 1rem 2rem;
+      background: rgba(10, 10, 15, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    nav .logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.5px;
+    }
+
+    nav .logo span {
+      -webkit-text-fill-color: #6c5ce7;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #a0a0b0;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #e0e0e0;
+      border-radius: 2px;
+      transition: 0.3s;
+    }
+
+    /* Hero */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 6rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 50%, rgba(108, 92, 231, 0.08) 0%, transparent 50%),
+                  radial-gradient(circle at 70% 50%, rgba(59, 130, 246, 0.06) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1.2rem;
+      border: 1px solid rgba(108, 92, 231, 0.3);
+      border-radius: 50px;
+      font-size: 0.8rem;
+      color: #a0a0b0;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-badge i {
+      color: #6c5ce7;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+      letter-spacing: -1px;
+    }
+
+    .hero h1 .accent {
+      display: block;
+      margin-top: 0.2rem;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #888;
+      max-width: 600px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.3s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #6c5ce7, #a855f7);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(108, 92, 231, 0.35);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #e0e0e0;
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      border-color: #6c5ce7;
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* Section common */
+    section {
+      padding: 5rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.5px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: #888;
+      max-width: 550px;
+      margin: 0 auto 3rem;
+      font-size: 1rem;
+    }
+
+    /* About */
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .about-content p {
+      color: #a0a0b0;
+      font-size: 1.05rem;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .stat-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .stat-card:hover {
+      border-color: rgba(108, 92, 231, 0.3);
+      transform: translateY(-3px);
+    }
+
+    .stat-card .number {
+      font-size: 2rem;
+      font-weight: 800;
+    }
+
+    .stat-card .label {
+      font-size: 0.8rem;
+      color: #888;
+      margin-top: 0.3rem;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .skill-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      transition: all 0.3s;
+      cursor: default;
+    }
+
+    .skill-card:hover {
+      border-color: rgba(108, 92, 231, 0.4);
+      transform: translateY(-4px);
+      background: rgba(108, 92, 231, 0.05);
+    }
+
+    .skill-card i {
+      font-size: 2rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .skill-card i.fa-n8n { color: #6c5ce7; }
+    .skill-card i.fa-robot { color: #a855f7; }
+    .skill-card i.fa-plug { color: #3b82f6; }
+    .skill-card i.fa-bolt { color: #f59e0b; }
+    .skill-card i.fa-table { color: #10b981; }
+    .skill-card i.fa-python { color: #f7c948; }
+    .skill-card i.fa-gears { color: #ec4899; }
+    .skill-card i.fa-cloud { color: #38bdf8; }
+
+    .skill-card .name {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    /* Projects */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 2rem;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #6c5ce7, #a855f7, #3b82f6);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .project-card:hover::before {
+      opacity: 1;
+    }
+
+    .project-card:hover {
+      border-color: rgba(108, 92, 231, 0.25);
+      transform: translateY(-5px);
+    }
+
+    .project-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(108, 92, 231, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.2rem;
+      font-size: 1.3rem;
+      color: #6c5ce7;
+    }
+
+    .project-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.6rem;
+    }
+
+    .project-card p {
+      color: #888;
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.2rem;
+    }
+
+    .project-tags span {
+      padding: 0.25rem 0.75rem;
+      border-radius: 50px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      background: rgba(108, 92, 231, 0.1);
+      color: #a78bfa;
+      border: 1px solid rgba(108, 92, 231, 0.15);
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 2rem;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .service-card:hover {
+      border-color: rgba(108, 92, 231, 0.3);
+      transform: translateY(-4px);
+    }
+
+    .service-card i {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #6c5ce7, #a855f7);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .service-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .service-card p {
+      color: #888;
+      font-size: 0.85rem;
+      line-height: 1.6;
+    }
+
+    /* Contact */
+    .contact-section {
+      text-align: center;
+      padding-bottom: 4rem;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    .contact-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.8rem 1.8rem;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #e0e0e0;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: all 0.3s;
+    }
+
+    .contact-links a:hover {
+      background: rgba(108, 92, 231, 0.1);
+      border-color: rgba(108, 92, 231, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .contact-links a i {
+      font-size: 1.2rem;
+    }
+
+    .contact-links a .fa-github { color: #fff; }
+    .contact-links a .fa-linkedin-in { color: #0a66c2; }
+    .contact-links a .fa-envelope { color: #ea4335; }
+
+    .contact-links a.mailto-link {
+      background: linear-gradient(135deg, rgba(108, 92, 231, 0.15), rgba(168, 85, 247, 0.1));
+      border-color: rgba(108, 92, 231, 0.25);
+    }
+
+    .contact-links a.mailto-link:hover {
+      background: linear-gradient(135deg, rgba(108, 92, 231, 0.25), rgba(168, 85, 247, 0.2));
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      color: #555;
+      font-size: 0.85rem;
+    }
+
+    /* Mobile Nav */
+    @media (max-width: 768px) {
+      .hamburger {
+        display: flex;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: rgba(10, 10, 15, 0.97);
+        backdrop-filter: blur(12px);
+        flex-direction: column;
+        align-items: center;
+        padding: 2rem;
+        gap: 1.5rem;
+        transform: translateY(-120%);
+        transition: transform 0.4s;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .nav-links.open {
+        transform: translateY(0);
+      }
+
+      .about-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .about-stats {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      section {
+        padding: 3.5rem 1.5rem;
+      }
+
+      .contact-links {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .contact-links a {
+        width: 100%;
+        max-width: 320px;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .about-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Animations */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    .hero-badge i {
+      animation: pulse-glow 2s infinite;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo"><span class="accent">M</span>ahmoud</div>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero" id="hero">
+    <div class="hero-badge"><i class="fas fa-bolt"></i> Automation Specialist</div>
+    <h1>
+      Mahmoud Samir Abdelmajed
+      <span class="accent">Automation Expert &middot; n8n &middot; AI Agents</span>
+    </h1>
+    <p>Designing intelligent automations that save time, reduce errors, and scale your business with n8n workflows and AI-powered agents.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary"><i class="fas fa-arrow-down"></i> View Projects</a>
+      <a href="#contact" class="btn btn-outline"><i class="fas fa-comment"></i> Contact Me</a>
+    </div>
+  </header>
+
+  <!-- About -->
+  <section id="about">
+    <div class="accent-border"></div>
+    <h2 class="section-title">About Me</h2>
+    <p class="section-sub">Automation is not just a tool &mdash; it's a mindset shift for how businesses operate.</p>
+    <div class="about-content">
+      <div>
+        <p>I'm Mahmoud Samir Abdelmajed, an automation expert with a deep focus on n8n and AI Agent development. I build end-to-end automated workflows that connect your tools, eliminate manual work, and unlock new levels of productivity.</p>
+        <p style="margin-top:1rem;">From simple data pipelines to sophisticated multi-agent AI systems, I design solutions that are reliable, maintainable, and built for real business impact.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="number accent">30+</div>
+          <div class="label">Workflows Built</div>
+        </div>
+        <div class="stat-card">
+          <div class="number accent">15+</div>
+          <div class="label">Happy Clients</div>
+        </div>
+        <div class="stat-card">
+          <div class="number accent">99%</div>
+          <div class="label">Uptime SLA</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="accent-border"></div>
+    <h2 class="section-title">Skills &amp; Expertise</h2>
+    <p class="section-sub">Technologies I use daily to build powerful automation solutions.</p>
+    <div class="skills-grid">
+      <div class="skill-card"><i class="fas fa-cube" style="color:#6c5ce7"></i><div class="name">n8n</div></div>
+      <div class="skill-card"><i class="fas fa-robot" style="color:#a855f7"></i><div class="name">AI Agents</div></div>
+      <div class="skill-card"><i class="fas fa-plug" style="color:#3b82f6"></i><div class="name">APIs</div></div>
+      <div class="skill-card"><i class="fas fa-bolt" style="color:#f59e0b"></i><div class="name">Webhooks</div></div>
+      <div class="skill-card"><i class="fas fa-table" style="color:#10b981"></i><div class="name">Google Sheets</div></div>
+      <div class="skill-card"><i class="fab fa-python" style="color:#f7c948"></i><div class="name">Python</div></div>
+      <div class="skill-card"><i class="fas fa-gears" style="color:#ec4899"></i><div class="name">Workflow Automation</div></div>
+      <div class="skill-card"><i class="fas fa-cloud" style="color:#38bdf8"></i><div class="name">Cloud Integrations</div></div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="accent-border"></div>
+    <h2 class="section-title">Featured Projects</h2>
+    <p class="section-sub">Real-world automation solutions I've designed and deployed.</p>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-icon"><i class="fas fa-share-nodes"></i></div>
+        <h3>Social Media Auto-Poster</h3>
+        <p>Automated content scheduling and cross-posting across Twitter, LinkedIn, and Facebook using n8n webhooks. Includes AI-powered caption generation and optimal posting time analysis.</p>
+        <div class="project-tags">
+          <span>n8n</span><span>OpenAI</span><span>Webhooks</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-icon"><i class="fas fa-envelope-open-text"></i></div>
+        <h3>AI Email Responder</h3>
+        <p>Smart email automation that reads incoming messages, classifies intent with AI, drafts context-aware replies, and sends or queues them for approval &mdash; all via n8n.</p>
+        <div class="project-tags">
+          <span>n8n</span><span>OpenAI</span><span>SMTP</span>
+        </div>
+      </div>
+      <div class="project-card">
+        <div class="project-icon"><i class="fas fa-database"></i></div>
+        <h3>Web Scraper to Sheets</h3>
+        <p>Automated data extraction pipeline that scrapes structured data from websites, cleans and transforms it, then populates Google Sheets on a schedule with change tracking.</p>
+        <div class="project-tags">
+          <span>n8n</span><span>Python</span><span>Google Sheets</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="accent-border"></div>
+    <h2 class="section-title">Services</h2>
+    <p class="section-sub">What I can do for your business.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <i class="fas fa-keyboard"></i>
+        <h3>Data Entry Automation</h3>
+        <p>Eliminate repetitive data entry with automated pipelines that extract, transform, and load data across your tools.</p>
+      </div>
+      <div class="service-card">
+        <i class="fas fa-comments"></i>
+        <h3>AI Chatbots</h3>
+        <p>Intelligent conversational agents powered by OpenAI &amp; n8n that handle support, lead qualification, and FAQs 24/7.</p>
+      </div>
+      <div class="service-card">
+        <i class="fas fa-hashtag"></i>
+        <h3>Social Media Automation</h3>
+        <p>Schedule, publish, and analyze content across platforms with AI-optimized posting schedules and engagement tracking.</p>
+      </div>
+      <div class="service-card">
+        <i class="fas fa-users"></i>
+        <h3>Lead Generation</h3>
+        <p>Automated prospecting workflows that find, enrich, and qualify leads from multiple sources into your CRM.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact-section">
+    <div class="accent-border"></div>
+    <h2 class="section-title">Contact Me</h2>
+    <p class="section-sub">Let's build something automated together.</p>
+    <div class="contact-links">
+      <a href="https://github.com/mahmoudsm2004-cpu" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+      <a href="https://www.linkedin.com/in/mahmoud-samir-74434a423/" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+      <a href="mailto:mahmoudrs799@gmail.com" class="mailto-link"><i class="fas fa-envelope"></i> Send Email</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 Mahmoud Samir Abdelmajed. Built with n8n &amp; automation.
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    // Close nav on link click
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // Scroll-triggered fade-up animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('section, .hero').forEach(el => {
+      el.classList.add('fade-up');
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
